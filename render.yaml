@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: booksai
+    env: node
+    plan: free
+    buildCommand: npm install && cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: cd server && node index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Set this manually in Render dashboard
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
